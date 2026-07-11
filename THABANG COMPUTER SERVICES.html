@@ -1,0 +1,549 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thabang Computer Services | Trusted IT Specialists, Laptops & Accessories</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #073f57;
+            --accent-color: #28a745;
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 20px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* Product Grids (Laptops & Accessories) */
+        .shop-controls {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .search-input {
+            max-width: 400px;
+            font-size: 1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(5, 75, 3, 0.07);
+            border: 1px solid #e1e4e8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #eaeaea;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .product-info p {
+            margin: 0 0 15px 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Split interactive layout */
+        .interactive-zone {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .interactive-zone {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* Cart & Summary List Styling */
+        .cart-list {
+            margin: 10px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f3f5;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        .total-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 15px 0;
+            padding: 10px;
+            background: #eef9f1;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #004494;
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            width: auto;
+        }
+
+        .btn-success {
+            background: var(--accent-color);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            background: var(--secondary-color);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Thabang Computer Services</h1>
+        <p>Professional PC Repairs, Refurbished Laptops, Brand new Laptops & Quality Accessories</p>
+        <div class="location-badge">📍 380 Main Street Olifantsfontein Shopping Center</div>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Our Expert Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Hardware Repairs</h3>
+                <p>Screen replacements, faulty component upgrades, physical cleaning, and custom PC assembly.</p>
+            </div>
+            <div class="service-card">
+                <h3>Software & OS</h3>
+                <p>Operating system reloads, virus removals, performance tuning, and licensed software installations.</p>
+            </div>
+            <div class="service-card">
+                <h3>Data Recovery</h3>
+                <p>Retrieval of critical documents and files from crashed, corrupted, or damaged storage drives.</p>
+            </div>
+            <div class="service-card">
+                <h3>Web Design</h3>
+                <p>Modern, responsive websites and distinct brand logo identity packages engineered for local businesses.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Laptops For Sale (Refurbished & Verified)</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&q=80" alt="HP EliteBook" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <h3>HP EliteBook 850 G6</h3>
+                        <p>Intel Core 8GEN i7 | 8GB RAM | 256GB SSD | Windows 11 Pro. Excellent condition for business or school work.</p>
+                    </div>
+                    <div class="product-meta">
+                        <div class="product-price">R5000</div>
+                        <button class="btn btn-sm" onclick="addToCart('HP EliteBook 850 G6', 4200)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?w=500&q=80" alt="Lenovo ThinkPad" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <h3>Lenovo ThinkPad L480</h3>
+                        <p>Intel Core 8GEN i5 | 8GB RAM | 256GB SSD | Dual Battery setup. Heavy-duty build quality, built to last.</p>
+                    </div>
+                    <div class="product-meta">
+                        <div class="product-price">R4,500</div>
+                        <button class="btn btn-sm" onclick="addToCart('Lenovo ThinkPad T480', 4800)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80" alt="Dell Latitude" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <h3>Dell Latitude 5490</h3>
+                        <p>Intel Core 8GEN i5 | 8GB RAM | 256GB SSD | Full HD Screen. Ideal reliable daily companion for admin tasks.</p>
+                    </div>
+                    <div class="product-meta">
+                        <div class="product-price">R3,950</div>
+                        <button class="btn btn-sm" onclick="addToCart('Dell Latitude 5490', 3950)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Computer Accessories & Parts</h2>
+        <div class="shop-controls">
+            <input type="text" id="shopSearch" class="search-input" placeholder="Filter parts (e.g., SSD, Charger, Mouse & laptop screen)..." onkeyup="filterProducts()">
+        </div>
+        
+        <div class="product-grid" id="productGrid">
+            <div class="product-card" data-name="laptop charger adapter power">
+                <div class="product-info">
+                    <h3>🔌 Replacement Laptop Charger</h3>
+                    <p>Multi-pin adapter compatible with Lenovo, HP, Dell,Acer,Toshiba and ASUS.</p>
+                    <div class="product-meta">
+                        <div class="product-price">R350</div>
+                        <button class="btn btn-sm" onclick="addToCart(Replacement Laptop Charger', 350)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-name="solid state drive ssd 512gb storage upgrade">
+                <div class="product-info">
+                    <h3>💾 128, 256 & 512GB High-Speed SSD</h3>
+                    <p>Supercharge your slow laptop boot times instantly.</p>
+                    <div class="product-meta">
+                        <div class="product-price">R400-R1500</div>
+                        <button class="btn btn-sm" onclick="addToCart('128, 256 & 512GB High-Speed SSD', 400-1500)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-name="wireless mouse Rechargeable">
+                <div class="product-info">
+                    <h3>🖱️ Wireless Optical Mouse</h3>
+                    <p>Ergonomic design with USB nano receiver included.</p>
+                    <div class="product-meta">
+                        <div class="product-price">R250</div>
+                        <button class="btn btn-sm" onclick="addToCart('Wireless Rechargeable Mouse', 250)">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Estimate & Book Instantly</h2>
+        <div class="interactive-zone">
+            
+            <div class="calc-box">
+                <h3>1. Running Cost Summary</h3>
+                <p>Select required labor services or review chosen hardware items:</p>
+                
+                <div class="form-group">
+                    <label><input type="checkbox" class="service-check" value="250-350" onchange="calculateTotal()"> Diagnostics & System Clean (R250-R350)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" class="service-check" value="550" onchange="calculateTotal()"> Windows OS Reload & Updates (R550)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" class="service-check" value="900" onchange="calculateTotal()"> Data Recovery / Drive Transfer (R900)</label>
+                </div>
+
+                <h4 style="margin-bottom: 5px; margin-top: 25px;">Selected Items & Hardware:</h4>
+                <ul class="cart-list" id="cartList">
+                    <li style="color: #888; font-style: italic; font-size: 0.9rem;" id="emptyCartMessage">No hardware added yet.</li>
+                </ul>
+
+                <div class="total-display">
+                    Total Estimated Cost: <span id="total-price">R0</span>
+                </div>
+            </div>
+
+            <div class="booking-box">
+                <h3>2. Secure Your Booking</h3>
+                <form id="bookingForm" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="clientName">Your Name</label>
+                        <input type="text" id="clientName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="deviceModel">Your Current Device (If booking a repair)</label>
+                        <input type="text" id="deviceModel" placeholder="e.g., My cracked screen HP laptop">
+                    </div>
+                    <div class="form-group">
+                        <label for="issueDescription">Message / Note to Technician</label>
+                        <textarea id="issueDescription" rows="4" required placeholder="Please provide details about your repair job or specify details on the laptop/parts you wish to collect..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Submit Order Request</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Thabang Computer Services. Olifantsfontein Shopping Center, Gauteng. All Rights Reserved. Email: thabangcomputerservices@gmail.com.</p>
+        <p>&copy; 066 026 5191 /076 768 7545
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Accessory filter feature
+        function filterProducts() {
+            const query = document.getElementById('shopSearch').value.toLowerCase();
+            const products = document.querySelectorAll('#productGrid .product-card');
+            
+            products.forEach(card => {
+                const searchKeywords = card.getAttribute('data-name');
+                if (searchKeywords.includes(query)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function addToCart(itemName, itemPrice) {
+            cart.push({ name: itemName, price: itemPrice });
+            updateCartUI();
+            calculateTotal();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            calculateTotal();
+        }
+
+        function updateCartUI() {
+            const listContainer = document.getElementById('cartList');
+            listContainer.innerHTML = ''; 
+
+            if(cart.length === 0) {
+                listContainer.innerHTML = '<li style="color: #888; font-style: italic; font-size: 0.9rem;" id="emptyCartMessage">No hardware added yet.</li>';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <span>${item.name} (R${item.price})</span>
+                    <button type="button" class="remove-btn" onclick="removeFromCart(${index})">&times;</button>
+                `;
+                listContainer.appendChild(li);
+            });
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            const checkboxes = document.querySelectorAll('.service-check');
+            checkboxes.forEach(box => {
+                if(box.checked) {
+                    total += parseInt(box.value);
+                }
+            });
+            cart.forEach(item => {
+                total += item.price;
+            });
+            document.getElementById('total-price').innerText = 'R' + total;
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const currentTotal = document.getElementById('total-price').innerText;
+            let orderSummary = cart.map(item => item.name).join(', ') || 'Service Only';
+
+            alert(`Request Received!\n\nThank you, ${name}.\nItems/Services Logged: ${orderSummary}\nTotal Amount: ${currentTotal}\n\nWe will prepare your invoice. See you at Olifantsfontein Shopping Center!`);
+            
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.service-check').forEach(box => box.checked = false);
+            cart = [];
+            updateCartUI();
+            calculateTotal();
+        }
+    </script>
+</body>
+</html>
